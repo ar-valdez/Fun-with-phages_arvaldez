@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrés Valdez, Ph.D. M.Sc.</title>
+
+  <link rel="stylesheet" href="css/frame-talk.css" />
+
+  <script src="beamerdef.js"></script>
+  <script>
+    window.MathJax = {
+      loader: window.BeamerDefMathJax.loader,
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]']],
+        packages: window.BeamerDefMathJax.tex.packages,
+        macros: window.BeamerDefMathJax.tex.macros
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="js/frame-talk.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">Andrés Valdez, Ph.D. M.Sc.</div>
+
+    <div class="header-right">
+      <img src="assets/BMElogoTalks.svg" alt="Penn State logo" class="header-logo" />
+    </div>
+
+    <div id="section-title">Welcome</div>
+  </header>
+  
+  <main>
+    <div class="presentation-shell">
+
+      <button class="nav-arrow left" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+      <button class="nav-arrow right" id="nextBtn" aria-label="Next slide">&#10095;</button>
+
+      <div class="slide-stage">
+      
+        <section class="slide cover-slide active" data-title="">
+          <div class="slide-inner">
+
+            <div class="cover-content">
+              <h1 class="cover-title">
+                Surviving phage attacks without evolution or mutation
+              </h1>
+
+              <div class="cover-authors">
+                Andrés R. Valdez
+              </div>
+
+              <div class="cover-affiliation">
+                Department of Biomedical Engineering,<br>
+                The Pennsylvania State University, University Park, Pennsylvania, 16802, USA.
+              </div>
+
+              <div class="cover-email">
+                arvaldez@psu.edu
+              </div>
+
+              <div class="cover-date">
+                April 29, 2026
+              </div>
+
+              <div class="cover-logo-wrap">
+                <img src="assets/BMElogoTalks.svg" alt="Penn State Biomedical Engineering logo" class="cover-logo">
+              </div>
+            </div>
+
+          </div>
+        </section>      
+
+        <section class="slide" data-title="About Me in a Nutshell">
+          <div class="slide-inner">
+            <div class="figure-wrap">
+              <img src="assets/VibrationsCar.svg" alt="Car" />
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-title="About Me in a Nutshell (cont.)">
+          <div class="slide-inner">
+            <div class="figure-wrap">
+              <img src="assets/VibrationsVoice.svg" alt="Voice" />
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-title="My Vision of (Micro)biology Through the Lens of a PC">
+          <div class="slide-inner">
+            <div class="figure-wrap">
+              <img src="assets/BigPicture.svg" alt="Big picture" />
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-title="Some people grow bacteria. We kill them, with phages and computers">
+          <div class="slide-inner">
+            <div class="figure-wrap">
+              <img src="assets/CoverValdez2025.svg" alt="Phage against the Biofilms" />
+            </div>
+            <p class="caption" style="text-align: left;">
+              <a href="https://www.nature.com/articles/s42005-025-02078-1" target="_blank" style="color: red;">
+                <strong>Valdez A.</strong>, Sun, H., Weiss, H. &amp; Aranson, I. (2025).
+                “Biomechanical modeling of spatiotemporal bacteria-phage competition.”
+                <em>Nature Communications Physics</em>
+              </a>
+            </p>
+          </div>
+        </section>
+
+      <section class="slide active" data-title="Motivation. Why do liquid-environment models fail?">
+        <div class="slide-inner" style="height: 100%;">
+          <div class="three-panel-slide">
+
+            <div class="panel-col">
+              <img src="assets/liquid.svg" alt="Left figure placeholder" />
+              <p>Experimental / conceptual figure</p>
+            </div>
+
+        <div style="
+          flex: 1.2 1 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        ">
+          <h1 style="margin-bottom: 0.6rem;">Well-Mixed Phage Model</h1>
+
+          <p style="margin: 0 0 0.25rem 0; font-weight: bold;">
+            Original dimensional system
+          </p>
+
+          <div style="font-size: 0.88rem; line-height: 1.18;">
+            \[
+            \begin{aligned}
+            \dot{N} &= -e\,\frac{N}{N+\kappa}\,\nu B, \\
+            \dot{B} &= \frac{N}{N+\kappa}\left(\nu B - \lambda B P\right), \\
+            \dot{P} &= \frac{N}{N+\kappa}\,\lambda B P\,(\beta - 1).
+            \end{aligned}
+            \]
+          </div>
+
+          <p style="margin: 0.2rem 0 0.15rem 0; font-weight: bold;">
+            Nondimensional variables
+          </p>
+
+          <div style="font-size: 0.86rem; line-height: 1.15;">
+            \[
+            \begin{aligned}
+            n &= \frac{N}{\kappa},
+            & b &= \frac{eB}{\kappa},
+            & p &= \frac{\lambda P}{\nu},
+            & \tau &= \nu t.
+            \end{aligned}
+            \]
+          </div>
+
+          <p style="margin: 0.2rem 0 0.15rem 0; font-weight: bold;">
+            Monod normalization
+          </p>
+
+          <div style="font-size: 0.86rem; line-height: 1.15;">
+            \[
+            \frac{N}{N+\kappa} = \frac{n}{n+1}.
+            \]
+          </div>
+
+          <p style="margin: 0.2rem 0 0.15rem 0; font-weight: bold;">
+            Nondimensional system
+          </p>
+
+          <div style="font-size: 0.88rem; line-height: 1.18;">
+            \[
+            \begin{aligned}
+            \frac{dn}{d\tau} &= -\frac{n}{n+1}\, b, \\
+            \frac{db}{d\tau} &= \frac{n}{n+1}\, b (1 - p), \\
+            \frac{dp}{d\tau} &= \frac{n}{n+1}\, \alpha\, b\, p,
+            \end{aligned}
+            \qquad
+            \alpha = \frac{\kappa}{e}\,(\beta - 1)\,\frac{\lambda}{\nu}.
+            \]
+          </div>
+        </div>
+
+            <div class="panel-col">
+              <img src="assets/ODE_pops.svg" alt="Right simulation placeholder" />
+              <p>Simulation / numerical result</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="slide active" data-title="The life-cycle of a single bacterium">
+        <div class="slide-inner" style="height: 100%;">
+          <div class="three-panel-slide">
+
+            <div class="panel-col">
+              <img src="assets/Ecoli_Life.svg" alt="Left figure placeholder" />
+            </div>
+
+        <div style="
+          flex: 1.2 1 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        ">
+
+          <p style="margin: 0 0 0.25rem 0; font-weight: bold;">
+            Original knowledge from well-mixed universe
+          </p>
+
+          <div style="font-size: 1.0rem; line-height: 1.18;">
+            \[
+            \begin{aligned}
+            \dot{B} = \left( \frac{N}{N+\kappa} \right)\nu\,B \rightarrow \dot{B} \sim \nu\,B \rightarrow \boxed{t_{div}\,\nu = \ln{2}}.
+            \end{aligned}
+            \]
+          </div>
+
+          <p style="margin: 0 0 0.25rem 0; font-weight: bold;">
+            Experimental knowledge on a single bacterium
+          </p>
+
+          <div style="font-size: 1.0rem; line-height: 1.15;">
+            \[
+            \begin{aligned}
+            \ell = \ell_0\,\exp\left( \sigma\,\frac{N}{N+\kappa}\, t\right)
+            \end{aligned}
+            \]
+          </div>
+
+          <p style="margin: 0 0 0.25rem 0; font-weight: bold;">
+            Mapping liquid culture growth, to population "mechanics" growth
+          </p>
+
+          <div style="font-size: 1.0rem; line-height: 1.15;">
+            \[
+            \begin{aligned}
+            \sigma = \nu\,\frac{\ln(\ell_{div}/\ell_0)}{\ln 2}
+            \end{aligned}
+            \]
+          </div>
+        </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/Video_02.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                  
+                  <p>Duvernoy et al. Nature communications 9.1 (2018): 1120.</p>
+                  
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <section class="slide active" data-title="Cell motion within non-motile cells">
+        <div class="slide-inner" style="height: 100%;">
+          <div class="three-panel-slide">
+
+            <div class="panel-col">
+              <h1 style="margin-bottom: 0.6rem;">Cell--Cell interaction</h1>
+              <img src="assets/cell_cell.svg"
+              alt="Left figure placeholder"
+              style="max-width: 100%; max-height: 65vh; width: auto; height: auto;"
+              />
+
+          <div style="font-size: 1.2rem; line-height: 1.18;">
+                \[
+                \delta_{ij}=\frac{d_{0,i}+d_{0,j}}{2}-d_{ij}.
+                \]
+
+                \[
+                F_{cc}^{(ij)}
+                =
+                k_{cc}\alpha\;
+                \max\left(\delta_{ij},0\right)\,
+                \exp\!\left(\delta_{ij}\right).
+                \]
+
+                \[
+                \vc{F}_{ij}=F_{cc}^{(ij)}\,\hat{\vc{n}}_{ij},
+                \qquad
+                \vc{F}_{ji}=-\vc{F}_{ij},
+                \]
+                
+                \[
+                \tau_i=\vc{r}_i\times \vc{F}_{ij},
+                \qquad
+                \tau_j=\vc{r}_j\times \vc{F}_{ji}.
+                \]
+          </div>
+
+
+            </div>
+
+        <div style="
+          flex: 1.2 1 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        ">
+
+           <h1 style="margin-bottom: 0.6rem;">Cell--Agar interaction</h1>
+           
+           <img src="assets/cell_agar.svg"
+           alt="Left figure placeholder"
+           style="max-width: 80%; max-height: 42vh; width: auto; height: auto;"
+           />
+           
+          <div style="font-size: 1.2rem; line-height: 1.18;">
+            \[
+            \begin{aligned}
+            F_{ca}^{(ij)}
+                =
+                k_{ca}\alpha\;
+                \max\left(\delta_{ca},0\right)\,
+                \exp\!\left(\delta_{ca}\right).
+            \end{aligned}
+            \]
+          </div>
+
+          <h1 style="margin-bottom: 0.6rem;">Equations of motion</h1>
+
+          <div style="font-size: 1.2rem; line-height: 1.18;">
+            \[
+            \begin{aligned}
+            \vc{F}_{ca}^{(i)} + \vc{F}_{cc}^{(i)} = \eta\,\dot{\vc{u}}_i\,\qquad \tau_i = \eta\,\dot{\mathbf{\theta}}_i.
+            \end{aligned}
+            \]
+          </div>
+
+
+        </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/CollectiveCase_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Numerical integration using predictor-corrector version of Heun's method</p>
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+	<section class="slide slide-wide" data-title="Nutrient's consumption, a multicale approach">
+	  <div class="slide-inner">
+		<div class="slide-wide-layout">
+
+		  <!-- Left column -->
+		  <div class="slide-wide-col">
+			<h1 style="margin-bottom: 0.6rem;">Adopted model</h1>
+
+			<img
+			  src="assets/Domains.svg"
+			  alt="Left figure placeholder"
+			  style="max-width: 100%; max-height: 30vh; width: auto; height: auto;"
+			/>
+
+			<div style="font-size: 1.02rem; line-height: 1.12;">
+			  \[
+			  \left\{
+			  \begin{aligned}
+			  \frac{\partial N}{\partial t}
+			  &=
+			  \operatorname{div}\!\big(\mathbb{D}_{C}\nabla N\big)
+			  -\nu\,\rho\,\frac{N}{N+\kappa},
+			  && \text{in } \Omega_{C}\times[0,T], \\[0.35em]
+			  \frac{\partial N}{\partial t}
+			  &=
+			  \operatorname{div}\!\big(\mathbb{D}_{A}\nabla N\big),
+			  && \text{in } \Omega_{A}\times[0,T], \\[0.35em]
+			  \mathbb{D}_{C}\nabla N\cdot \mathbf{n}_{C}
+			  &=
+			  \mathbb{D}_{A}\nabla N\cdot \mathbf{n}_{A},
+			  && \text{on } \Gamma, \\[0.35em]
+			  N(\mathbf{x},0)
+			  &=
+			  \begin{cases}
+			  \max(C), & \mathbf{x}\in\Omega_{A},\\
+			  0, & \mathbf{x}\in\Omega_{C}.
+			  \end{cases}
+			  \end{aligned}
+			  \right.
+			  \]
+			</div>
+		  </div>
+
+		  <!-- Middle column -->
+		  <div class="slide-wide-col">
+			<h1 style="margin-bottom: 0.6rem;">Variational (weak) formulation</h1>
+
+			<div style="font-size: 0.97rem; line-height: 1.12;">
+			  \[
+			  \text{Find } N(t)\in \V \text{ such that, for all } \hat{N}\in \V,
+			  \]
+			  \[
+			  \boxed{
+			  m_A(\dot{N},\hat{N})
+			  +
+			  m_C(\dot{N},\hat{N})
+			  +
+			  a_A(N,\hat{N})
+			  +
+			  a_C(N,\hat{N})
+			  +
+			  b_C(N;\hat{N})
+			  =0
+			  }
+			  \]
+
+			  \[
+			  m_A(\dot{N},\hat{N})
+			  :=
+			  \int_{\Omega_A} \dot{N}\,\hat{N}\,d\Omega,
+			  \qquad
+			  m_C(\dot{N},\hat{N})
+			  :=
+			  \int_{\Omega_C} \dot{N}\,\hat{N}\,d\Omega.
+			  \]
+
+			  \[
+			  a_A(N,\hat{N})
+			  :=
+			  \int_{\Omega_A}
+			  \nabla \hat{N}\cdot \mathbf{D}_A \nabla N
+			  \,d\Omega,
+			  \qquad
+			  a_C(N,\hat{N})
+			  :=
+			  \int_{\Omega_C}
+			  \nabla \hat{N}\cdot \mathbf{D}_C \nabla N
+			  \,d\Omega.
+			  \]
+
+			  \[
+			  b_C(N;\hat{N})
+			  :=
+			  \int_{\Omega_C}
+			  \nu\,\rho\,\frac{N}{N+\kappa}\,\hat{N}
+			  \,d\Omega.
+			  \]
+
+			  \[
+			  N(\mathbf{x},0)=N_0(\mathbf{x})
+			  =
+			  \begin{cases}
+			  \max(C), & \mathbf{x}\in\Omega_A,\\
+			  0, & \mathbf{x}\in\Omega_C.
+			  \end{cases}
+			  \]
+			</div>
+		  </div>
+
+		  <!-- Right column -->
+		  <div class="slide-wide-col">
+			<h1 style="margin-bottom: 0.6rem;">Finite element formulation (element level)</h1>
+
+			<div style="font-size: 1.0rem; line-height: 1.12;">
+			  \[
+			  \forall K\in\mathcal{T}_h,
+			  \]
+			  \[
+			  m_A^{K}(\dot{N},\hat{N})
+			  +
+			  m_C^{K}(\dot{N},\hat{N})
+			  +
+			  a_A^{K}(N,\hat{N})
+			  +
+			  a_C^{K}(N,\hat{N})
+			  +
+			  b_C^{K}(N;\hat{N})
+			  =0.
+			  \]
+			</div>
+
+			<img
+			  src="assets/elements.svg"
+			  alt="Left figure placeholder"
+			  style="max-width: 60%; max-height: 30vh; width: auto; height: auto;"
+			/>
+
+
+			<h1 style="margin: 1.0rem 0 0.6rem 0;">Finite element formulation (global level)</h1>
+
+			<div style="font-size: 1.0rem; line-height: 1.12;">
+			  \[
+			  \sum_{K\in\mathcal{T}_h}
+			  \left(
+			  m_A^{K}(\dot{N},\hat{N})
+			  +
+			  m_C^{K}(\dot{N},\hat{N})
+			  +
+			  a_A^{K}(N,\hat{N})
+			  +
+			  a_C^{K}(N,\hat{N})
+			  +
+			  b_C^{K}(N;\hat{N})
+			  \right)
+			  =0.
+			  \]
+			</div>
+
+		  </div>
+
+		</div>
+	  </div>
+	</section>
+
+      <section class="slide active" data-title="Result #01 Aligned to kill, yet surviving">
+        <div class="slide-inner" style="height: 100%;">
+          <div class="three-panel-slide">
+
+            <div class="panel-col">
+              <h1 style="margin-bottom: 0.6rem;">Pacman aka Phage "nibbling" a colony</h1>
+              <img src="assets/PacMan.svg"
+              alt="Left figure placeholder"
+              style="max-width: 100%; max-height: 65vh; width: auto; height: auto;"
+              />
+              
+              <p>Bruce Levin's Pacman (unpublished).</p>
+
+            </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/PacMan_50_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Our simulation</p>
+              </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/PacMan_50_Zoom_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Zoom on phage affected region</p>
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="slide active" data-title="Result #02 Killing by swallowing, yet surviving">
+        <div class="slide-inner" style="height: 100%;">
+          <div class="three-panel-slide">
+
+            <div class="panel-col">
+              <h1 style="margin-bottom: 0.6rem;">The Plaque within the plaque assay</h1>
+              <img src="assets/JoshuaPlaque.svg"
+              alt="Left figure placeholder"
+              style="max-width: 100%; max-height: 65vh; width: auto; height: auto;"
+              />
+
+            <p>Weitz et al ISME Journal, 2026, 20(1), wrag023</p>
+            
+            </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/Plaque_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Our simulation</p>
+              </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/Plaque_Zoom_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Zoom on phage affected region</p>
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="slide active" data-title="Result #03 Hiding behind hostages, yet surviving">
+        <div class="slide-inner" style="height: 100%;">
+          <div class="three-panel-slide">
+
+            <div class="panel-col">
+              <h1 style="margin-bottom: 0.6rem;">Two types, Two strains vs. (Picky) Phage</h1>
+              <img src="assets/hostage.svg"
+              alt="Left figure placeholder"
+              style="max-width: 100%; max-height: 65vh; width: auto; height: auto;"
+              />
+
+            </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/TwoStrainsGrowth_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Our simulation</p>
+              </div>
+
+              <div class="col">
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/TwoStrainsLongInfected_resized.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <p>Zoom on phage affected region</p>
+              </div>
+
+          </div>
+        </div>
+      </section>
+
+        <section class="slide centered" data-title="Thank you">
+          <div class="slide-inner">
+            <h1>Thank you for your attention</h1>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">
+              I’m open to questions and discussion.
+            </p>
+          </div>
+        </section>
+        
+      </div>
+
+      <div class="slide-indicator" id="slideDots"></div>
+      <div class="slide-counter" id="slideCounter">1 / 3</div>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <p style="margin-bottom: 0.5rem;">
+        <strong>© 2026 Andrés Valdez, Ph.D. M.Sc.</strong> — Assistant Research Professor of Biomedical Engineering at the Pennsylvania State University.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; font-size: 0.9rem;">
+        <a href="mailto:arvaldez@psu.edu">Email</a>
+        <span>|</span>
+        <a href="https://github.com/ar-valdez" target="_blank">GitHub</a>
+        <span>|</span>
+        <a href="https://orcid.org/0000-0003-3094-3993" target="_blank">ORCID</a>
+        <span>|</span>
+        <a href="https://www.researchgate.net/profile/Andres-Valdez-8" target="_blank">ResearchGate</a>
+        <span>|</span>
+        <a href="https://www.linkedin.com/in/phd-arvaldez/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

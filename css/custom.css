@@ -1,0 +1,321 @@
+/* =========================================================
+   custom.css
+   Shared styling for HTML talks using reveal.js
+   ========================================================= */
+
+/* ---------- Global variables ---------- */
+:root {
+  --psu-navy: #001e44;
+  --psu-blue: #1e407c;
+  --psu-light: #e4e5e7;
+  --text-main: #f7f7f7;
+  --text-dark: #111111;
+  --accent: #96bee6;
+
+  --title-size: 2.0rem;
+  --subtitle-size: 1.1rem;
+  --body-size: 0.95rem;
+  --small-size: 0.72rem;
+
+  --content-width: 1100px;
+  --img-max-height: 58vh;
+  --video-max-height: 62vh;
+}
+
+/* ---------- Reveal base ---------- */
+.reveal {
+  font-size: 36px;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* ---------- Typography ---------- */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  margin-bottom: 0.5em;
+}
+
+.reveal h1 {
+  font-size: var(--title-size);
+  color: var(--text-main);
+}
+
+.reveal h2 {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.reveal h3 {
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.reveal p,
+.reveal li {
+  font-size: var(--body-size);
+  line-height: 1.4;
+}
+
+.reveal .small {
+  font-size: var(--small-size);
+}
+
+.reveal strong {
+  color: var(--accent);
+}
+
+/* ---------- Lists ---------- */
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin-left: 1.2em;
+}
+
+.reveal li {
+  margin-bottom: 0.3em;
+}
+
+/* ---------- Images ---------- */
+.reveal section img {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  max-width: 100%;
+  max-height: var(--img-max-height);
+  object-fit: contain;
+  display: block;
+  margin: 0.5rem auto;
+}
+
+.reveal .img-inline {
+  display: inline-block;
+  margin: 0;
+}
+
+.reveal .img-shadow {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+}
+
+/* ---------- Videos ---------- */
+.reveal video {
+  display: block;
+  max-width: 100%;
+  max-height: var(--video-max-height);
+  margin: 0.5rem auto;
+  border-radius: 12px;
+  background: #000;
+}
+
+/* ---------- Figures / captions ---------- */
+.reveal figure {
+  margin: 0.5rem auto;
+  text-align: center;
+}
+
+.reveal figcaption {
+  font-size: var(--small-size);
+  color: #cccccc;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Two-column layouts ---------- */
+.two-col {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.two-col .col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.two-col .col-40 {
+  flex: 0 0 40%;
+}
+
+.two-col .col-60 {
+  flex: 0 0 60%;
+}
+
+/* ---------- Three-column layout ---------- */
+.three-col {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.three-col .col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ---------- Center helpers ---------- */
+.center {
+  text-align: center !important;
+}
+
+.middle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ---------- Box / panel ---------- */
+.panel {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  box-sizing: border-box;
+}
+
+.panel-dark {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  box-sizing: border-box;
+}
+
+/* ---------- Title slide ---------- */
+.title-slide {
+  text-align: center !important;
+}
+
+.title-slide h1 {
+  margin-bottom: 0.35em;
+}
+
+.title-slide .subtitle {
+  font-size: var(--subtitle-size);
+  color: #dddddd;
+  margin-bottom: 1.2em;
+}
+
+.title-slide .author,
+.title-slide .affiliation,
+.title-slide .date {
+  font-size: 0.8rem;
+  color: #d9d9d9;
+  margin: 0.15em 0;
+}
+
+/* ---------- Section divider ---------- */
+.section-slide {
+  text-align: center !important;
+}
+
+.section-slide h2 {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+/* ---------- MathJax blocks ---------- */
+.MathJax {
+  font-size: 100% !important;
+}
+
+.reveal .mjx-container {
+  margin: 0.35em 0 !important;
+}
+
+/* ---------- Code blocks ---------- */
+.reveal pre {
+  width: 100%;
+  font-size: 0.52rem;
+  line-height: 1.25;
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.reveal code {
+  font-family: "Fira Code", "Consolas", "Menlo", monospace;
+}
+
+/* ---------- Tables ---------- */
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+}
+
+.reveal table th,
+.reveal table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.reveal table th {
+  color: var(--accent);
+}
+
+/* ---------- Footnote / reference text ---------- */
+.reveal .footnote {
+  font-size: 0.55rem;
+  color: #cfcfcf;
+  margin-top: 0.7rem;
+}
+
+/* ---------- Progress bar tweak ---------- */
+.reveal .progress {
+  color: var(--accent);
+  height: 6px;
+}
+
+/* ---------- Slide number tweak ---------- */
+.reveal .slide-number {
+  font-size: 0.45rem;
+  color: #dddddd;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+}
+
+/* ---------- Print / PDF safety ---------- */
+@media print {
+  .reveal {
+    font-size: 24px;
+  }
+
+  .reveal video {
+    max-height: 40vh;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+  .two-col,
+  .three-col {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .reveal {
+    font-size: 28px;
+  }
+
+  :root {
+    --img-max-height: 42vh;
+    --video-max-height: 44vh;
+  }
+}
+
